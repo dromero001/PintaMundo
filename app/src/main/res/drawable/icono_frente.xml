@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono propio: una paleta de pintor con cinco gotas de color (zona segura de 66 dp en el centro). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Paleta -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#2B2B2B"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M54,24C36,24 24,37 24,52C24,67 36,82 52,82C58,82 60,78 58,74C56,70 58,66 63,66L70,66C78,66 84,60 84,51C84,36 71,24 54,24Z" />
+    <!-- Agujero para el pulgar -->
+    <path
+        android:fillColor="#FFF3C4"
+        android:strokeColor="#2B2B2B"
+        android:strokeWidth="3"
+        android:pathData="M43,64m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <!-- Gotas de color -->
+    <path android:fillColor="#E53935" android:pathData="M40,48m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path android:fillColor="#FDD835" android:pathData="M48,36m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path android:fillColor="#43A047" android:pathData="M62,34m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path android:fillColor="#1E88E5" android:pathData="M72,44m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path android:fillColor="#8E24AA" android:pathData="M72,56m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+</vector>

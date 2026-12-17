@@ -1,0 +1,14 @@
+# Compilación
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+
+# Firma de la app: NO subir (guárdala aparte)
+keystore/
+
+# Python (herramientas para preparar los dibujos)
+__pycache__/
+*.pyc
+.venv/
