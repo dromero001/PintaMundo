@@ -8,6 +8,7 @@ import android.net.Uri
 import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import es.pintamundo.datos.escribirEntero
 import es.pintamundo.datos.Importado
 import es.pintamundo.datos.Obra
 import es.pintamundo.datos.Perfil
@@ -16,6 +17,8 @@ import es.pintamundo.logica.Biblioteca
 import es.pintamundo.logica.Dibujo
 import es.pintamundo.logica.TamanoZona
 import es.pintamundo.pintar.Lienzo
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -329,22 +332,50 @@ class Casa(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Guarda el dibujo convertido en «Importados». */
+    /** true mientras se guarda un importado: el botón «Guardar» se desactiva (1.0.2: dos toques lo guardaban dos veces). */
+    val guardandoImportacion = MutableStateFlow(false)
+
+    /**
+     * Guarda el dibujo convertido en «Importados».
+     *
+     * 1.0.2: la imagen se escribe entera o nada ([escribirEntero]); antes la lista podía leerla a medias y quedarse con
+     * un dibujo sin parte de sus líneas, y lo pintado en él se perdía al reabrir la app. Si algo falla se borra la fila
+     * (no queda un importado sin imagen) y se avisa.
+     */
     fun guardarImportacion(nombre: String, volver: () -> Unit) {
         val m = vistaImportacion.value ?: return
+        if (guardandoImportacion.value) return
+        guardandoImportacion.value = true
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                val id = bd.importados().insertar(Importado(nombre = nombre.ifBlank { "Mi dibujo" }))
-                pm.lineasImportado(id).outputStream().use {
-                    PintaMundoApp.imagenDe(ALineas.LADO, m).compress(Bitmap.CompressFormat.PNG, 100, it)
+            try {
+                withContext(Dispatchers.IO) {
+                    val nuevo = Importado(nombre = nombre.trim().ifBlank { "Mi dibujo" })
+                    val id = bd.importados().insertar(nuevo)
+                    try {
+                        escribirEntero(pm.lineasImportado(id)) {
+                            if (!PintaMundoApp.imagenDe(ALineas.LADO, m).compress(Bitmap.CompressFormat.PNG, 100, it)) {
+                                throw IOException("no se pudo comprimir el PNG")
+                            }
+                        }
+                    } catch (e: Exception) {
+                        bd.importados().borrar(id)
+                        throw e
+                    }
+                    pm.dibujoImportado(nuevo.copy(id = id))?.let { d -> pm.anotarAreas(d.id, Biblioteca.areas(d)) }
                 }
-                pm.dibujoImportado(Importado(id, nombre))?.let { d -> pm.anotarAreas(d.id, Biblioteca.areas(d)) }
+                recargarImportados.value++
+                importacion.value = null
+                vistaImportacion.value = null
+                aviso.value = "Guardado: lo tienes en «📷 Importados», en los dibujos de cada niño"
+                // Si ya se volvió atrás durante el guardado, no se vuelve otra vez (llevaba a elegir perfil)
+                if (pantalla.value is Pantalla.Importar) volver()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                aviso.value = "No se pudo guardar el dibujo"
+            } finally {
+                guardandoImportacion.value = false
             }
-            recargarImportados.value++
-            importacion.value = null
-            vistaImportacion.value = null
-            aviso.value = "Guardado: lo tienes en «📷 Importados», en los dibujos de cada niño"
-            volver()
         }
     }
 

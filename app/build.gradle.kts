@@ -22,8 +22,8 @@ android {
         applicationId = "es.pintamundo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = 4
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -66,6 +66,13 @@ android {
             it.systemProperty("assets", file("src/main/assets").absolutePath)
             it.systemProperty("vistas", layout.buildDirectory.dir("vistas").get().asFile.absolutePath)
         }
+    }
+}
+
+// 1.0.2: sin keystore/firma.properties la release salía firmada con la clave de depuración y no se instalaba encima.
+tasks.configureEach {
+    if (name == "assembleRelease" || name == "bundleRelease") {
+        doFirst { check(firmaProps.isNotEmpty()) { "Falta keystore/firma.properties: la release tiene que ir con la firma propia" } }
     }
 }
 

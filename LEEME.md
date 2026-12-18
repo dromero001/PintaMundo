@@ -7,7 +7,7 @@ pintar por números y cualquier imagen convertida en un dibujo para colorear en 
 > 🇬🇧 **English:** [README.md](README.md) · Manual: [docs/MANUAL_USUARIO.md](docs/MANUAL_USUARIO.md) ·
 > Diseño: [docs/DISENO.md](docs/DISENO.md)
 
-> **Estado:** versión 1.0, con las cuatro fases del diseño hechas.
+> **Estado:** versión 1.0.2, con las cuatro fases del diseño hechas.
 
 ## Lo principal
 

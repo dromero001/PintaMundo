@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.2 — 2026-12-19
+
+- Fix: an imported drawing could lose part of its lines (and what was painted on it) if the list read its image while
+  it was still being written. The image is now written to a temporary file and moved into place in one step.
+- Fix: if saving an imported drawing failed (for example, a full phone), the app crashed or left an empty entry. It
+  now says «No se pudo guardar el dibujo» and leaves nothing behind.
+- Fix: tapping «Guardar» twice saved the drawing twice; the button is disabled while saving.
+- Fix: the name of a new imported drawing could differ between the painting screen and the list (spaces, or blank
+  instead of «Mi dibujo») until the app was restarted.
+- Fix: leaving the import screen while it was still saving sent you one screen further back than expected.
+- Build: a release build without the app's own signing key now fails instead of being signed with the debug key.
+
 ## 1.0.1 — 2026-12-17
 
 - Fix: an imported drawing did not appear in «Importados» until the app was restarted (the list was refreshed before

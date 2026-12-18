@@ -17,6 +17,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.util.concurrent.ConcurrentHashMap
 import java.io.File
 
 class PintaMundoApp : Application() {
@@ -49,12 +50,15 @@ class PintaMundoApp : Application() {
         miniatura(obraId).delete(); imagenGrande(obraId).delete(); historia(obraId).delete()
     }
 
-    private val cacheImportados = HashMap<Long, Dibujo>()
+    // 1.0.2: la usan a la vez la lista de importados y el guardado, en hilos distintos
+    private val cacheImportados = ConcurrentHashMap<Long, Dibujo>()
 
     /** El dibujo de un importado (sus líneas, leídas del PNG). */
-    fun dibujoImportado(i: Importado): Dibujo? = cacheImportados.getOrPut(i.id) {
+    fun dibujoImportado(i: Importado): Dibujo? {
+        cacheImportados[i.id]?.let { return it }
         val bmp = BitmapFactory.decodeFile(lineasImportado(i.id).path) ?: return null
-        Dibujo.importado(i.dibujoId, i.nombre, mascaraDe(bmp))
+        val d = Dibujo.importado(i.dibujoId, i.nombre, mascaraDe(bmp))
+        return cacheImportados.putIfAbsent(i.id, d) ?: d
     }
 
     fun olvidarImportado(id: Long) {

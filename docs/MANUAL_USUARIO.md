@@ -1,6 +1,6 @@
 # PintaMundo — Manual de uso
 
-Versión 1.0. Para los padres: cómo preparar la app y qué puede hacer cada niño.
+Versión 1.0.2. Para los padres: cómo preparar la app y qué puede hacer cada niño.
 
 ## 1. Perfiles
 
@@ -80,8 +80,9 @@ En el grupo C, botón **📷 Importar** en la lista de dibujos; para todos, desd
 2. La app propone **«Es un dibujo»** o **«Es una foto»** (se puede cambiar):
    - **Dibujo**: salen las líneas que ya tiene; lo mejor son fichas para colorear y dibujos en blanco y negro.
    - **Foto**: se simplifica en manchas de color y sus bordes son las líneas.
-3. Mueve **Nivel de detalle** hasta que la vista previa guste, ponle nombre y pulsa **Guardar**. Queda en la categoría
-   **Importados** para todos los perfiles y se pinta como cualquier otro dibujo.
+3. Mueve **Nivel de detalle** hasta que la vista previa guste, ponle nombre y pulsa **Guardar**. Sale el aviso
+   «Guardado» y queda en la categoría **Importados** para todos los perfiles; se pinta como cualquier otro dibujo. Si
+   no se puede guardar (por ejemplo, con el móvil sin espacio), la app lo dice y no queda un dibujo a medias.
 
 ## 5. Zona de padres
 

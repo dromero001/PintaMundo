@@ -60,6 +60,7 @@ fun PantallaImportar(casa: Casa, conUrl: Boolean, volver: () -> Unit) {
     val importacion by casa.importacion.collectAsState()
     val vista by casa.vistaImportacion.collectAsState()
     val importando by casa.importando.collectAsState()
+    val guardando by casa.guardandoImportacion.collectAsState()
     var tipo by remember(importacion) { mutableStateOf(importacion?.sugerido ?: ALineas.Tipo.DIBUJO) }
     var detalle by remember(importacion) { mutableFloatStateOf(0.5f) }
     var nombre by remember { mutableStateOf("") }
@@ -124,7 +125,7 @@ fun PantallaImportar(casa: Casa, conUrl: Boolean, volver: () -> Unit) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilledTonalButton(onClick = { casa.importacion.value = null }) { Text("Otra imagen") }
-                Button(onClick = { casa.guardarImportacion(nombre, volver) }, enabled = vista != null) { Text("Guardar") }
+                Button(onClick = { casa.guardarImportacion(nombre, volver) }, enabled = vista != null && !guardando) { Text("Guardar") }
             }
         }
     }

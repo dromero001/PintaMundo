@@ -7,7 +7,7 @@ into a colouring page on the device.**
 > 🇪🇸 **Español:** [LEEME.md](LEEME.md) · User guide (Spanish): [docs/MANUAL_USUARIO.md](docs/MANUAL_USUARIO.md) ·
 > Design (Spanish): [docs/DISENO.md](docs/DISENO.md)
 
-> **Status:** version 1.0 — all four phases of the design are implemented.
+> **Status:** version 1.0.2 — all four phases of the design are implemented.
 
 ## Highlights
 
